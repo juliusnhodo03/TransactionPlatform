@@ -1,4 +1,4 @@
-﻿namespace Transaction.Infrastructure.Entities;
+﻿namespace Transaction.Domain.Entities;
 
 public enum TransactionType
 {

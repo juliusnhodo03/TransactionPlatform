@@ -1,6 +1,6 @@
 ﻿using Microsoft.EntityFrameworkCore;
 using System.Reflection.Emit;
-using Transaction.Infrastructure.Entities;
+using Transaction.Domain.Entities;
 
 namespace Transaction.Infrastructure.Persistence;
 
