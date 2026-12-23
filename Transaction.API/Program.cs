@@ -3,8 +3,15 @@ using Transaction.API.Middleware;
 using Transaction.Application.Interfaces;
 using Transaction.Application.Services;
 using Transaction.Infrastructure.Persistence;
+using Transaction.Infrastructure.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddScoped<
+    ITransactionService,
+    TransactionService>();
+
+builder.Services.AddScoped<ITransactionRepository, EfTransactionRepository>();
 
 builder.Services.AddControllers();
 
@@ -18,10 +25,6 @@ builder.Services.AddDbContext<TransactionDbContext>(options =>
     options.UseSqlServer(
         builder.Configuration.GetConnectionString("DefaultConnection"));
 });
-
-builder.Services.AddScoped<
-    ITransactionService,
-    TransactionService>();
 
 builder.Services.AddEndpointsApiExplorer();
 
